@@ -1,0 +1,21 @@
+{
+	"_comment": "Set pieces the endless course is built from. A piece is `len` px long; x is measured from its start. Heights are given relative to the piece's centre line (dy, top, bottom) so the generator can slide the whole piece up or down. gates: {x, w, gap, dy} = a floor stack and a hanging piece that leave `gap` px open around centre+dy. stacks: {x, w, top} stand on the floor up to centre+top. hangers: {x, w, bottom} hang from the ceiling down to centre+bottom. floaters: {x, dy, r} hover at centre+dy. winds: {kind, x0, x1, force} blow through the whole height between x0 and x1 (headwind slows the plane, updraft lifts it; force in px/s before the fold's wind factor). stamps: [x, dy]. entry / exit = the height (relative to the centre) of the line a pilot flies into and out of the piece; the generator never asks for more than max_line_shift between one piece's exit and the next one's entry. form = the fold that suits the piece (when hint is true the FOLD button suggests it; the reference pilot folds to it). from = how many pieces into a flight it may first appear.",
+	"tutorial": ["t_gate", "t_slot", "t_slalom"],
+	"pool": ["gate", "gate_lantern", "slot", "slalom_up", "slalom_down", "headwind", "updraft", "lanterns", "shelf", "open"],
+	"pieces": {
+		"t_gate": {"len": 900, "form": "glider", "hint": false, "gates": [{"x": 620, "w": 60, "gap": 280}], "stamps": [[420, 0], [520, 0], [650, 0]]},
+		"t_slot": {"len": 1000, "form": "dart", "hint": true, "gates": [{"x": 700, "w": 70, "gap": 64}], "stamps": [[560, 0], [735, 0], [860, 0]]},
+		"t_slalom": {"len": 1100, "form": "stunt", "hint": true, "entry": -90, "exit": 90, "gates": [{"x": 420, "w": 54, "gap": 180, "dy": -90}, {"x": 800, "w": 54, "gap": 180, "dy": 90}], "stamps": [[447, -90], [620, 0], [827, 90]]},
+
+		"gate": {"len": 760, "from": 0, "weight": 4, "form": "", "hint": false, "gates": [{"x": 520, "w": 64, "gap": 220}], "stamps": [[400, 0], [552, 0], [680, 0]]},
+		"gate_lantern": {"len": 900, "from": 1, "weight": 2, "form": "", "hint": false, "gates": [{"x": 430, "w": 60, "gap": 200}], "floaters": [{"x": 700, "dy": 120, "r": 22}], "stamps": [[460, 0], [640, -60], [730, -60]]},
+		"slot": {"len": 860, "from": 2, "weight": 3, "form": "dart", "hint": true, "gates": [{"x": 600, "w": 80, "gap": 58}], "stamps": [[480, 0], [640, 0], [760, 0]]},
+		"slalom_up": {"len": 1040, "from": 4, "weight": 2, "form": "stunt", "hint": true, "entry": -90, "exit": 90, "gates": [{"x": 380, "w": 54, "gap": 170, "dy": -90}, {"x": 760, "w": 54, "gap": 170, "dy": 90}], "stamps": [[407, -90], [580, 0], [787, 90]]},
+		"slalom_down": {"len": 1040, "from": 5, "weight": 2, "form": "stunt", "hint": true, "entry": 90, "exit": -90, "gates": [{"x": 380, "w": 54, "gap": 170, "dy": 90}, {"x": 760, "w": 54, "gap": 170, "dy": -90}], "stamps": [[407, 90], [580, 0], [787, -90]]},
+		"headwind": {"len": 1100, "from": 3, "weight": 3, "form": "dart", "hint": true, "winds": [{"kind": "headwind", "x0": 380, "x1": 900, "force": 80}], "gates": [{"x": 640, "w": 60, "gap": 240}], "stamps": [[460, 0], [670, 0], [840, 0]]},
+		"updraft": {"len": 980, "from": 2, "weight": 3, "form": "glider", "hint": true, "exit": 190, "winds": [{"kind": "updraft", "x0": 380, "x1": 660, "force": 170}], "stacks": [{"x": 700, "w": 80, "top": 70}], "stamps": [[450, 50], [540, 120], [630, 180], [740, 190]]},
+		"lanterns": {"len": 1000, "from": 1, "weight": 2, "form": "", "hint": false, "floaters": [{"x": 420, "dy": 110, "r": 24}, {"x": 620, "dy": -120, "r": 24}, {"x": 800, "dy": 100, "r": 22}], "stamps": [[420, -10], [520, 0], [620, 10], [720, 0]]},
+		"shelf": {"len": 900, "from": 5, "weight": 2, "form": "", "hint": false, "entry": -70, "exit": -70, "hangers": [{"x": 420, "w": 260, "bottom": -10}], "stamps": [[450, -70], [550, -70], [650, -70]]},
+		"open": {"len": 640, "from": 0, "weight": 2, "form": "", "hint": false, "stamps": [[240, -40], [320, 10], [400, 40], [480, 10]]}
+	}
+}

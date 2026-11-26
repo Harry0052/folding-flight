@@ -1,0 +1,48 @@
+{
+	"title": "Folding Flight",
+	"sweeps": [
+		{"label": "Course sweep (every pooled course, 60 pieces each, flown by the reference pilot)", "file": "docs/course_report.txt", "prefixes": ["COURSES:"], "ok_pattern": "\\b0 crashes or bumps"},
+		{"label": "Wind sweep, glider only (same courses, never folding)", "file": "docs/course_report.txt", "prefixes": ["WIND, glider"], "ok_pattern": "\\b0 bumps in or straight after wind"},
+		{"label": "Wind sweep, dart only", "file": "docs/course_report.txt", "prefixes": ["WIND, dart"], "ok_pattern": "\\b0 bumps in or straight after wind"},
+		{"label": "Wind sweep, stunt only", "file": "docs/course_report.txt", "prefixes": ["WIND, stunt"], "ok_pattern": "\\b0 bumps in or straight after wind"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Each form has measurable trade-off (speed/lift/turn).",
+			"tests": ["test_flight.gd::test_t01_each_form_has_a_measurable_trade_off", "test_flight.gd::test_t01_the_trade_offs_show_up_on_the_course"]},
+		{"id": "T02", "text": "Rapid switching has a brief cooldown.",
+			"tests": ["test_flight.gd::test_t02_rapid_folding_has_a_brief_cooldown", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["two quick taps on FOLD fold once", "and the FOLD button shows its cooldown ring"]},
+		{"id": "T03", "text": "Flight is controllable on touch.",
+			"tests": ["test_flight.gd::test_t03_hold_climbs_and_release_sinks_in_every_form", "test_flight.gd::test_t03_a_tapping_thumb_can_hold_a_line_and_change_lines", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["a finger held anywhere climbs", "letting go sinks", "touch-flown through the slot and the slalom without a single bump"]},
+		{"id": "T04", "text": "Wind cannot force unavoidable crash.",
+			"tests": ["test_flight.gd::test_t04_wind_cannot_force_a_crash_in_any_form", "test_course.gd::test_t04_no_wind_zone_dooms_any_fold_on_real_courses", "test_flight.gd::test_wind_pushes_each_form_by_its_wind_factor"]},
+		{"id": "T05", "text": "Restart clears fold state.",
+			"tests": ["test_flight.gd::test_t05_restart_clears_fold_state", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["retry starts as a settled glider with no cooldown", "the HUD shows the glider and offers the dart"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home shows a PLAY button"]},
+		{"case": "First tutorial", "bot": ["first flight starts in TUTORIAL state", "the stunt plane is touch-flown through the slalom, and the tutorial ends", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent mid-flight. A real call needs a device.", "bot": ["backgrounding the app pauses the flight"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the flight", "save is flushed on background", "resumed in the same piece with the same"], "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "A double tap on FOLD folds once (cooldown); random presses are part of the stress test and the soak.", "tests": ["test_flight.gd::test_t02_rapid_folding_has_a_brief_cooldown", "test_flight.gd::test_random_input_stress_keeps_every_invariant"], "bot": ["two quick taps on FOLD fold once"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A hold belongs to the finger that started it, wherever that finger slides; the soak drags touches past the bottom edge of the screen.", "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "tests": ["test_flight.gd::test_frame_rate_independence_30_vs_60_fps"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission; every check here ran offline.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_progress.gd::test_sanitize_repairs_bad_save_data"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flight.gd::test_t05_restart_clears_fold_state"], "bot": ["confirming starts a fresh flight"]},
+		{"case": "Completion twice in one frame", "tests": ["test_progress.gd::test_stamps_are_banked_exactly_once_and_survive_a_restart", "test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["the album still holds the same stamps (nothing banked twice)"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet: how the hold and the FOLD button feel under real thumbs, real frame rate, heat and battery, real notches. The play-throughs use scripted touches on a software renderer.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

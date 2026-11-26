@@ -1,0 +1,27 @@
+{
+	"_comment": "Unlockables. cost is in banked stamps. Papers and trails are cosmetic; a destination chooses where a flight starts. Postcards are earned by flying, never bought: stat = the saved number that must reach `need`.",
+	"destinations": [
+		{"id": "dest_living", "name": "Living Room", "cost": 0, "motif": "living", "text": "Bookshelves, lamps and a draughty window."},
+		{"id": "dest_city", "name": "Rooftops", "cost": 90, "motif": "city", "text": "Start out over the city instead."}
+	],
+	"papers": [
+		{"id": "paper_plain", "name": "Plain Sheet", "cost": 0, "top": "F9F5E9", "under": "D5CDB8", "mark": "407DB0", "text": "A clean white sheet."},
+		{"id": "paper_graph", "name": "Graph Paper", "cost": 30, "top": "E6F1F8", "under": "B5CCDC", "mark": "407DB0", "text": "Torn from a maths book."},
+		{"id": "paper_peach", "name": "Peach Gift Wrap", "cost": 70, "top": "F7C9A0", "under": "DE9860", "mark": "F9F5E9", "text": "Left over from a birthday."}
+	],
+	"trails": [
+		{"id": "trail_none", "name": "No Trail", "cost": 0, "style": "none", "color": "F9F5E9", "text": "Just the plane."},
+		{"id": "trail_dots", "name": "Dotted Line", "cost": 25, "style": "dots", "color": "F9F5E9", "text": "A dashed flight path, like on a map."},
+		{"id": "trail_ribbon", "name": "Peach Ribbon", "cost": 60, "style": "ribbon", "color": "F2A55A", "text": "A ribbon that follows every turn."}
+	],
+	"postcards": [
+		{"id": "pc_first", "title": "Maiden Flight", "text": "Finish a flight.", "stat": "total_flights", "need": 1},
+		{"id": "pc_rug", "title": "Across the Rug", "text": "Fly 200 m in one flight.", "stat": "best_distance", "need": 200},
+		{"id": "pc_window", "title": "Out the Window", "text": "Fly 400 m in one flight.", "stat": "best_distance", "need": 400},
+		{"id": "pc_avenue", "title": "Over the Avenue", "text": "Fly 800 m in one flight.", "stat": "best_distance", "need": 800},
+		{"id": "pc_combo", "title": "Show-off", "text": "Chain a x3 trick combo.", "stat": "best_combo", "need": 3},
+		{"id": "pc_folds", "title": "Origami Hands", "text": "Fold 100 times in total.", "stat": "total_folds", "need": 100},
+		{"id": "pc_stamps", "title": "Stamp Collector", "text": "Collect 80 stamps in total.", "stat": "lifetime_stamps", "need": 80},
+		{"id": "pc_city", "title": "Skyline", "text": "Fly 300 m starting from the Rooftops.", "stat": "best_at:dest_city", "need": 300}
+	]
+}

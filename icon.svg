@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Folding Flight icon: a folded paper plane climbing across a blue sky, with a peach stripe and a dashed flight path. Original artwork. -->
+  <rect width="1024" height="1024" fill="#407DB0"/>
+  <polygon points="0,0 1024,0 1024,300 0,640" fill="#4B8ABD"/>
+  <g fill="#F9F5E9" opacity="0.28"><ellipse cx="200" cy="230" rx="150" ry="52"/><ellipse cx="300" cy="200" rx="110" ry="50"/><ellipse cx="840" cy="880" rx="170" ry="56"/><ellipse cx="740" cy="850" rx="110" ry="50"/></g>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 800 Q 330 880 470 720" fill="none" stroke="#F9F5E9" stroke-width="20" stroke-dasharray="46 40" opacity="0.85"/>
+    <polygon points="850,210 170,470 440,570" fill="#F9F5E9"/>
+    <polygon points="850,210 440,570 530,810" fill="#C9BFA4"/>
+    <polygon points="850,210 530,810 690,620" fill="#E9E2CF"/>
+    <polygon points="610,335 330,455 380,490 650,360" fill="#F2A55A"/>
+    <polygon points="850,210 170,470 440,570 530,810 690,620" fill="none" stroke="#273340" stroke-width="22"/>
+    <line x1="850" y1="210" x2="440" y2="570" stroke="#273340" stroke-width="14"/>
+    <line x1="850" y1="210" x2="530" y2="810" stroke="#273340" stroke-width="14"/>
+  </g>
+</svg>
