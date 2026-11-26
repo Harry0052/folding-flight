@@ -1,4 +1,4 @@
-build/folding-flight-debug.apk: 29472072 bytes
+build/folding-flight-debug.apk: 29476317 bytes
 Verifies
 Verified using v2 scheme (APK Signature Scheme v2): true
 Verified using v3 scheme (APK Signature Scheme v3): true

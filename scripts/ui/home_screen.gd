@@ -38,10 +38,11 @@ func _enter() -> void:
 	top.add_child(settings)
 
 	col.add_child(UI.spacer(false, Vector2(0, 14)))
-	var t1 := UI.title("FOLDING", 60, Pal.PAPER)
+	# the logo keeps its size with "Larger text" (it is big already) and shrinks to fit a narrow screen
+	var t1 := UI.fit(UI.title("FOLDING", 60.0 / UI.text_scale, Pal.PAPER))
 	_outlined(t1)
 	col.add_child(t1)
-	var t2 := UI.title("FLIGHT", 60, Pal.PEACH)
+	var t2 := UI.fit(UI.title("FLIGHT", 60.0 / UI.text_scale, Pal.PEACH))
 	_outlined(t2)
 	col.add_child(t2)
 	var tag := UI.label("Three folds. One long flight.", 17, Pal.PAPER, true)
