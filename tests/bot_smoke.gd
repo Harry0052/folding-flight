@@ -161,10 +161,17 @@ func _check_drawing_matches_rules(label: String) -> void:
 				var d_off := _colour_distance(img.get_pixelv(Vector2i(xf * off)), ink)
 				if d_on > 0.14 or d_off < 0.2:
 					wrong.append("%s %s at %s: edge %.2f, outside %.2f" % [seg["id"], o["kind"], str(Vector2i(probe[0])), d_on, d_off])
-	# the plane: its paper at the middle of its box, and no paper just above or below the box
-	var paper := Color(str(view.paper.get("top", "F9F5E9")))
+	# the plane: its paper (top side, underside or stripe) somewhere in the middle of its box.
+	# The box of the dart is only a few pixels tall, so look in a small neighbourhood rather than at one pixel.
 	var half := sim.half_size()
-	var plane_ok := sim.invulnerable > 0.0 or _nearest(img, xf * plane_on, paper) < 0.1 or _nearest(img, xf * plane_on, Color(str(view.paper.get("mark", "407DB0")))) < 0.1
+	var plane_ok := sim.invulnerable > 0.0
+	for colour_key in ["top", "under", "mark"]:
+		var colour := Color(str(view.paper.get(colour_key, "F9F5E9")))
+		for dy in range(-3, 4):
+			for dx in range(-4, 5):
+				var at := Vector2i(xf * plane_on) + Vector2i(dx, dy)
+				if _colour_distance(img.get_pixel(clampi(at.x, 0, img.get_width() - 1), clampi(at.y, 0, img.get_height() - 1)), colour) < 0.08:
+					plane_ok = true
 	game.set_process(true)
 	expect(hud != null and checked >= 3 and wrong.is_empty(), "%s: every obstacle edge on screen is drawn where the rules have it (%d points checked%s)" % [label, checked, "" if wrong.is_empty() else "; off: " + "; ".join(wrong)])
 	expect(plane_ok, "%s: the plane is drawn at its simulated position (%d x %d px box)" % [label, int(half.x * 2.0), int(half.y * 2.0)])

@@ -1,0 +1,12 @@
+Folding Flight - course sweep
+4.7.2-stable (official), 2026-11-26T00:08:49
+Every pooled course (40 seeds, plus 4 first-flight courses with the tutorial pieces) is flown for 60 pieces by the
+reference pilot, which steers for the middle of each gap and folds to the form each piece suggests.
+Then three pilots that never fold fly the same courses, one in each form, to show wind cannot force a crash.
+
+COURSES: 44 flown by the reference pilot, 0 crashes or bumps, 119 km flown, 1303 folds, closest pass to an obstacle: median 14 px / tightest 13 px, largest line change between pieces 190 px (limit 190), 7396 of 8834 stamps collected
+PIECES USED: gate 435, gate_lantern 225, headwind 317, lanterns 232, open 262, shelf 211, slalom_down 190, slalom_up 195, slot 317, t_gate 4, t_slalom 4, t_slot 4, updraft 288
+WIND, glider only: 539 wind zones flown without folding, 0 bumps in or straight after wind (bumps elsewhere, where another fold is suggested: none)
+WIND, dart only: 539 wind zones flown without folding, 0 bumps in or straight after wind (bumps elsewhere, where another fold is suggested: none)
+WIND, stunt only: 539 wind zones flown without folding, 0 bumps in or straight after wind (bumps elsewhere, where another fold is suggested: none)
+sweep 357 s
